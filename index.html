@@ -499,7 +499,7 @@ body{background:linear-gradient(145deg,#edf3f0,#f7f8f5);color:var(--ink)}
 .bot>.chart-pair,.bot>.surplus-card{min-height:0}
 #stage{grid-template-rows:52px 40px 38px 196px 138px 460px 38px 148px 340px auto}
 @media(max-width:900px){.chart-pair{grid-template-columns:1fr;padding:10px}.chart-pair>.card{min-height:260px}.chart-pair #rev,.chart-pair #cov{height:210px;flex:none}.surplus-card{min-height:250px}.surplus-amount b{font-size:30px}}
-@media(max-width:900px){.share-panel{height:auto!important;min-height:126px}.share-legend{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kpis{grid-template-columns:1fr!important}.kpis>.k.rd{grid-column:auto;min-height:145px}.big .bx2 #goEntA{margin-inline-start:auto}}
+@media(max-width:900px){.share-panel{height:auto!important;min-height:126px}.share-legend{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kpis{grid-template-columns:1fr!important}.kpis>.k.rd{grid-column:auto;min-height:145px}}
     /* ترتيب الرسوم: مؤشرات الإيرادات والمصروفات مع مؤشر الفائض، ثم الأداء الربعي في صف مستقل */
 .bot{grid-template-columns:minmax(0,2.15fr) minmax(250px,.72fr)!important;gap:16px!important}
 .chart-pair{gap:18px;padding:16px}
@@ -663,7 +663,29 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
 .revLegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:4px}
 @media(max-width:1100px){#revSource{min-height:460px}}
 @media(max-width:900px){.revenueRow{grid-template-columns:1fr}}
-@media(max-width:580px){.revPair{grid-template-columns:1fr}}</style></head>
+@media(max-width:580px){.revPair{grid-template-columns:1fr}}</style><style>@media(min-width:1101px){body #stage{grid-template-rows:52px 40px 38px 196px auto auto auto 38px 148px auto auto!important}}
+#stage .mid>.card[data-i="perf"]{border-top:3px solid #8ac537;padding:16px 18px}
+#stage .mid>.card[data-i="perf"] .phead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#stage .mid>.card[data-i="perf"] .phead>div{width:auto}
+#stage .mid .phead #perfH{margin:0!important;width:auto!important;background:transparent!important;color:#085f52!important;font-size:20px!important;padding:0!important}
+#stage .mid .phead .sub{font-size:12px;color:#607d78;padding:4px 0}
+#stage #srcSeg{border:1px solid #d9e7e1;border-radius:12px;align-items:center;margin:0;gap:3px;padding:4px;background:white;font-size:13px;color:#607a74}
+#stage #srcSeg span{padding:0 7px;font-weight:600}
+#stage #srcSeg button{background:white;color:#506e68;padding:7px 10px;font-size:13px;border-radius:9px;font-weight:500}
+#stage #srcSeg button.on{background:#116e5c;color:white;font-weight:700}
+#stage .mid>.card[data-i="perf"] .perfPlot{display:block;flex:none;overflow-x:auto;scrollbar-width:thin;margin-top:4px}
+#stage .mid #perf{display:block;min-height:0;height:auto;width:100%;max-width:none}
+#stage .mid .legend{margin:9px 0 15px;flex-wrap:wrap}
+#stage .mid #revRing{max-height:315px;margin:auto}
+@media(max-width:900px){#stage .mid .phead #perfH{font-size:18px!important}#stage #srcSeg button{padding:6px 8px}#stage .mid .legend{gap:7px}}</style><style>#stage .quarter-row>.card{padding:14px 22px 24px!important}
+#stage .quarter-row .qph{flex-flow:row wrap;align-items:center;gap:10px}
+#stage .quarter-row #qH{font-size:17px!important;padding:6px 12px!important;margin:0 0 4px!important}
+#stage .quarter-row #qSub{font-size:13px}
+#stage .quarter-row #qSeg{align-self:center;font-size:14px!important;padding:4px;display:flex;flex-wrap:wrap;gap:3px;max-width:100%;border-radius:12px}
+#stage .quarter-row #qSeg span{padding:7px 15px!important;border-radius:9px}
+#stage .quarter-row #qLg{font-size:13px;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:4px auto 0}
+#stage .quarter-row #mline{width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;display:block;margin:0}
+@media(max-width:900px){#stage .quarter-row>.card{padding:12px 10px 24px!important}#stage .quarter-row #qSeg span{padding:5px 7px!important}#stage .quarter-row #qSeg{font-size:12px!important}#stage .quarter-row #qLg{font-size:11px}}</style></head>
 <body>
 <div id="stage">
 
@@ -695,19 +717,19 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
     <div class="big a" id="bigA" data-i="bigA">
       <div class="bt"><div class="l">إجمالي إيرادات الأمانة</div><span class="pill">إجمالي المفوتر</span></div>
       <div class="bm"><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="bA"></span></div>
-        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cA"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rA"></b></div><button type="button" class="go" id="goEntA" aria-label="عرض التفاصيل">عرض التفاصيل ↓</button></div></div>
+        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cA"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rA"></b></div></div></div>
       <div class="bf"><div class="pg"><i id="gA"></i></div><span id="pA"></span></div>
     </div>
     <div class="big b" data-i="bigB">
       <div class="bt"><div class="l">إجمالي إيرادات البلديات</div><span class="pill">إجمالي المفوتر</span></div>
       <div class="bm"><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="bB"></span></div>
-        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cB"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rB"></b></div><button type="button" class="go" id="goEnt" aria-expanded="false">عرض التفاصيل ↓</button></div></div>
+        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cB"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rB"></b></div></div></div>
       <div class="bf"><div class="pg"><i id="gB"></i></div><span id="pB"></span></div>
     </div>
-    <div class="k plain k3c billed-summary" data-i="k3"><div class="l"><span>إجمالي المفوتر</span><small class="billed-scope">مجموع الأمانة + البلديات</small></div><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="k3"></span></div><div class="billed-meta"><div class="billed-stat"><small>إجمالي المحصّل</small><b><span class="sar"></span><span class="mn">مليون</span><span id="k3Collected">—</span></b></div><div class="billed-stat"><small>نسبة التحصيل</small><b id="k3Rate">—</b></div></div></div>
+    <div class="k plain k3c billed-summary" data-i="k3"><div class="l"><span>إجمالي المفوتر</span><small class="billed-scope">مجموع الأمانة + البلديات</small><button type="button" id="goEnt" aria-haspopup="dialog" aria-controls="finView">عرض التفاصيل ←</button></div><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="k3"></span></div><div class="billed-meta"><div class="billed-stat"><small>إجمالي المحصّل</small><b><span class="sar"></span><span class="mn">مليون</span><span id="k3Collected">—</span></b></div><div class="billed-stat"><small>نسبة التحصيل</small><b id="k3Rate">—</b></div></div></div>
   </div>
 
-<style>@media(min-width:1101px){body #stage{grid-template-rows:52px 40px 38px 196px auto 460px auto 38px 148px auto auto!important}}
+<style>@media(min-width:1101px){body #stage{grid-template-rows:52px 40px 38px 196px auto auto auto 38px 148px auto auto!important}}
 .ministryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ministryGrid>section{background:white;border:1px solid #dfeae6;border-radius:22px;padding:16px 24px 20px;box-shadow:0 5px 15px #1d454010;min-width:0}
 .ministryGrid>section:not(#collectionSummary){display:grid;grid-template-columns:32% 1fr;gap:7px 18px;position:relative;overflow:hidden}
@@ -780,17 +802,17 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
 <div class="mid">
     <div class="card" data-i="perf">
       <div class="phead">
-        <div><h2 id="perfH">الأداء حسب مصدر المستهدف: وزارة المالية</h2><div class="sub"><span id="perfSub">المحصّل مقارنة بمستهدف وزارة المالية لكل نوع إيراد</span> · القيم داخل الأعمدة بالمليون <span class="sar" style="margin:0"></span> · اضغط على أي عمود لتفاصيله</div></div>
+        <div><h2 id="perfH">أداء الإيرادات حسب نوع المستهدف</h2><div class="sub"><span id="perfSub">المحصّل مقارنة بمستهدف وزارة المالية لكل نوع إيراد</span> · القيم داخل الأعمدة بالمليون <span class="sar" style="margin:0"></span> · اضغط على أي عمود لتفاصيله</div></div><div id="srcSeg" role="group" aria-label="مصدر المستهدف"><span>⚑ المستهدف</span><button type="button" class="on" aria-pressed="true" data-k="mof">وزارة المالية</button><button type="button" aria-pressed="false" data-k="mom">وزارة البلديات والإسكان</button></div>
 
       </div>
-<div id="srcSeg" aria-label="مصدر المستهدف"><button type="button" class="on" data-k="mof">وزارة المالية</button><button type="button" data-k="mom">وزارة البلديات والإسكان</button></div>      <div class="stats">
+      <div class="stats">
         <div class="st"><div class="ic">◎</div><div class="t"><small>إجمالي المستهدف السنوي</small><b><span class="sar"></span><span class="mn" style="font-size:.7em">مليون</span><span id="sT"></span></b></div></div>
         <div class="st"><div class="ic">▣</div><div class="t"><small id="sL1">إجمالي المحصّل 2026</small><b><span class="sar"></span><span class="mn" style="font-size:.7em">مليون</span><span id="s1"></span></b></div></div>
         <div class="st"><div class="ic">▣</div><div class="t"><small id="sL2">إجمالي المحصّل 2025</small><b><span class="sar"></span><span class="mn" style="font-size:.7em">مليون</span><span id="s2"></span></b></div></div>
         <div class="st"><div class="ic">▤</div><div class="t"><small>نسبة نمو الإيرادات</small><b id="sG">+50.0%</b></div></div>
       </div>
       
-      <div style="position:relative"><svg id="perf" viewBox="0 0 1392 252"></svg><div class="nores" id="perfNo">لا توجد بيانات مطابقة للفلاتر</div></div>
+      <div class="perfPlot" style="position:relative;flex:none"><svg id="perf" viewBox="0 0 870 356"></svg><div class="nores" id="perfNo">لا توجد بيانات مطابقة للفلاتر</div></div>
       <div class="legend">
         <span><i style="background:var(--dg)"></i><span id="lgA">المحصّل</span></span>
         <span><i style="background:#e3e8e5"></i>المتبقي من المستهدف</span>
@@ -1233,13 +1255,13 @@ function render(){
   drawPerf(); drawQuarter(); drawRevCov(); drawTop(); drawEnts(); fit();
 }
 
-/* أداء الإيرادات حسب نوع الإيراد */
+/* أداء الإيرادات حسب نوع المستهدف */
 let PERF_D=[];
 function drawPerf(){
   const svg=$('perf'); svg.innerHTML='';
   const y=CY(), py=y-1, mom=SRC==='mom', m=mom?'المفوتر':'المحصّل';
   const val=a=>mom?a.b:a.coll;
-  $('perfH').textContent='الأداء حسب مصدر المستهدف: '+(mom?'وزارة البلديات والإسكان':'وزارة المالية');
+  $('perfH').textContent='أداء الإيرادات حسب نوع المستهدف';
   $('perfSub').textContent=(mom?'المفوتر مقارنة بمستهدف وزارة البلديات والإسكان لكل نوع إيراد':'المحصّل مقارنة بمستهدف وزارة المالية لكل نوع إيراد');
   $('lgA').textContent=m;
   let G;
@@ -1254,33 +1276,36 @@ function drawPerf(){
   $('sG').textContent=VP?((V/VP-1)*100>=0?'+':'')+((V/VP-1)*100).toFixed(1)+'%':'—';
   $('perfNo').style.display=D.length?'none':'flex';
   if(!D.length) return;
-  const ax=52, W=1392, n=D.length, cw=(W-ax)/n, y0=194, h=150;
+  const ax=50,n=D.length,W=Math.max(870,ax+n*135),cw=(W-ax)/n,y0=278,h=234;
+  svg.setAttribute("viewBox","0 0 "+W+" 356");
+  svg.style.minWidth=W+"px";
   [0,20,40,60,80,100].forEach(v=>{
     const yy=y0-h*v/100;
     el(svg,'line',{x1:ax-6,x2:W,y1:yy,y2:yy,stroke:'#e1e8e4','stroke-dasharray':'2 3','stroke-width':.8});
-    el(svg,'text',{x:ax-10,y:yy+3.5,'text-anchor':'end',direction:'ltr','font-size':10,fill:'#6a7a74'},v+'%');
+    el(svg,'text',{x:ax-10,y:yy+3.5,'text-anchor':'end',direction:'ltr','font-size':13,fill:'#6a7a74'},v+'%');
   });
   /* تمييز العمود الأعلى تحقيقاً للمستهدف بخلفية خضراء خفيفة */
   const best=D.length>1?D.reduce((b,d,i)=>d.t&&(b<0||d.p>D[b].p)?i:b,-1):-1;
   D.forEach((d,i)=>{
-    const cx=ax+(i+.5)*cw, bw=Math.min(48,cw*.45), pw=Math.min(112,cw-8);
-    if(i===best) el(svg,'rect',{x:cx-cw/2+2,y:0,width:cw-4,height:252,rx:8,fill:'rgba(140,198,63,.16)'});
+    const cx=ax+(i+.5)*cw, bw=Math.min(60,cw*.40), pw=Math.min(155,cw-7);
+    if(i===best) el(svg,'rect',{x:cx-cw/2+2,y:0,width:cw-4,height:356,rx:8,fill:'rgba(140,198,63,.16)'});
     const hc=h*Math.min(d.p,100)/100, rest=d.p<100?100-d.p:0, hr=h*rest/100;
-    el(svg,'rect',{x:cx-pw/2,y:1,width:pw,height:21,rx:10.5,fill:'#e4f1ee'});
-    el(svg,'text',{x:cx,y:15.5,'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#1f6b5d'},d.t?f2(d.t):'—');
+    el(svg,'rect',{x:cx-pw/2,y:1,width:pw,height:28,rx:14,fill:'#e4f1ee'});
+    el(svg,'text',{x:cx,y:20,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#1f6b5d'},d.t?f2(d.t):'—');
     el(svg,'rect',{x:cx-bw/2,y:y0-hc,width:bw,height:hc,fill:'#0e6b57',rx:3});
     if(rest){
       el(svg,'rect',{x:cx-bw/2,y:y0-hc-hr,width:bw,height:hr,fill:'#e3e8e5',rx:3});
-      if(hr>=14) el(svg,'text',{x:cx,y:y0-hc-hr/2+4,'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#55655f'},((d.t-d.v)/1e6).toFixed(1));
+      if(hr>=19) el(svg,'text',{x:cx,y:y0-hc-hr/2+4,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#55655f'},((d.t-d.v)/1e6).toFixed(1));
     }
-    if(hc>=14) el(svg,'text',{x:cx,y:y0-hc/2+4,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#fff'},(d.v/1e6).toFixed(1));
-    const lb=el(svg,'text',{x:cx,y:y0+21,'text-anchor':'middle','font-size':n>8?10.5:12,'font-weight':600,fill:'#12332b'},d.n);
+    if(hc>=20) el(svg,'text',{x:cx,y:y0-hc/2+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#fff'},(d.v/1e6).toFixed(1));
+    if(hc>0&&hc<20)el(svg,"text",{x:cx,y:y0-hc-5,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#0e6b57"},(d.v/1e6).toFixed(1));
+    const lb=el(svg,'text',{x:cx,y:y0+23,'text-anchor':'middle','font-size':13.5,'font-weight':600,fill:'#12332b'},d.n);
     /* اختصار اسم البند إذا كان أطول من عرض العمود (الاسم الكامل يظهر عند المرور) */
     try{ const mx=cw-6; if(lb.getComputedTextLength()>mx){ const cm=d.n.match(/^(.*?)(-\d+)$/), cd=cm?cm[2]:''; let t=cm?cm[1]:d.n; while(t.length>3&&lb.getComputedTextLength()>mx){ t=t.slice(0,-1).trimEnd(); lb.textContent=t+'…'+cd; } } }catch(e){}
     const col=d.p>=75?'#1a8a52':d.p>=55?'#7f8d88':'#e0524a';
-    el(svg,'rect',{x:cx-27,y:y0+34,width:54,height:20,rx:10,fill:col});
-    el(svg,'text',{x:cx,y:y0+48,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff'},d.t?d.p.toFixed(1)+'%':'—');
-    const hit=el(svg,'rect',{x:cx-cw/2+2,y:0,width:cw-4,height:252,rx:8,class:'hit','data-x':'perf:'+i});
+    el(svg,'rect',{x:cx-36,y:y0+41,width:72,height:27,rx:13.5,fill:col});
+    el(svg,'text',{x:cx,y:y0+60,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#fff'},d.t?d.p.toFixed(1)+'%':'—');
+    const hit=el(svg,'rect',{x:cx-cw/2+2,y:0,width:cw-4,height:356,rx:8,class:'hit','data-x':'perf:'+i});
     el(hit,'title',{},d.n+'\n'+(d.t?('نسبة التحقيق: '+d.p.toFixed(1)+'%\n'+(d.p<100?'المتبقي من المستهدف: '+(100-d.p).toFixed(1)+'% ('+((d.t-d.v)/1e6).toFixed(1)+' مليون)':'تجاوز المستهدف بـ '+(d.p-100).toFixed(1)+'% ('+((d.v-d.t)/1e6).toFixed(1)+' مليون)')):'لا يوجد مستهدف')+'\nاضغط للتفاصيل');
   });
 }
@@ -1299,7 +1324,16 @@ function series(yr,mode){
   return out.some(v=>v===null)?null:out;
 }
 let Q_D=null;
-function drawMonthly(){
+function quarterPlotWidth(svg){
+ const w=window.innerWidth>900?990:Math.max(360,Math.round(svg.clientWidth/1.2));
+ svg.setAttribute('viewBox','0 0 '+w+' 178');
+ return w;
+}
+let quarterResize;
+window.addEventListener('resize',()=>{
+ clearTimeout(quarterResize);
+ quarterResize=setTimeout(()=>{drawQuarter();fit()},120);
+});function drawMonthly(){
   const svg=$('mline'); svg.innerHTML='';
   const y=CY(), em=elapsedM(y), T=target('mof',{y,qq:'',mo:''}), hasP=YEARS.includes(y-1);
   $('qSub').textContent='المحصّل مقابل المستهدف (تراكمي)';
@@ -1308,7 +1342,7 @@ function drawMonthly(){
     if(m<=em){ c+=agg({y,qq:'',mo:m}).coll; cur.push(c/1e6); if(hasP){ cp+=agg({y:y-1,qq:'',mo:m}).coll; prev.push(cp/1e6);} } }
   Q_D={y,mode:'m',cur,prev:hasP?prev:null,tgt,em};
   $('qLg').innerHTML=`<span><i style="background:#2f7be0"></i>${y} (حتى ${MONTHS[Math.max(em,1)-1]})</span>`+(hasP?`<span><i style="background:#fff;border:1.5px dashed #8a9a94;box-sizing:border-box"></i>${y-1} (الفترة المماثلة)</span>`:'')+`<span><i style="background:#e0524a;border-radius:1px;height:2px;width:12px"></i>المستهدف التراكمي</span>`;
-  const x0=46,x1=416,y0=140,yT=22,slot=(x1-x0)/12, X=i=>x0+(i+.5)*slot;
+  const x0=46,x1=quarterPlotWidth(svg)-12,y0=140,yT=22,slot=(x1-x0)/12, X=i=>x0+(i+.5)*slot;
   if(!em||!T){ el(svg,'text',{x:(x0+x1)/2,y:85,'text-anchor':'middle','font-size':12,fill:'#6f7f7a'},!T?'لا يوجد مستهدف مطابق للفلاتر':'لا توجد بيانات منقضية لهذه السنة'); return; }
   const mx=Math.max(...tgt,...cur,...(hasP?prev:[])), st=nice(mx*1.08/4), top=st*4, Y=v=>y0-v/top*(y0-yT);
   for(let k=0;k<=4;k++){ const v=st*k;
@@ -1343,7 +1377,7 @@ function drawQuarter(){
   $('qSub').textContent={c:'معدل التحصيل (تراكمي) · مقارنة بالعام السابق والمستهدف',b:'المفوتر من مستهدف البلديات (تراكمي) · مقارنة بالعام السابق',d:'غير المحصّل ÷ المفوتر (تراكمي) · مقارنة بالعام السابق'}[mode];
   $('qLg').innerHTML=`<span><i style="background:${col}"></i>${y}</span>`+(prev?`<span><i style="background:#fff;border:1.5px dashed #8a9a94;box-sizing:border-box"></i>${y-1} (الفترة المماثلة)</span>`:'')+
     (tgt===null?'':`<span><i style="background:#e0524a;border-radius:1px;height:2px;width:12px"></i>المستهدف ${tgt}%${mode==='c'?' (غير معتمد)':''}</span>`);
-  const x0=46,x1=416,y0=140,yT=22,slot=(x1-x0)/4, X=i=>x0+(i+.5)*slot;
+  const x0=46,x1=quarterPlotWidth(svg)-12,y0=140,yT=22,slot=(x1-x0)/4, X=i=>x0+(i+.5)*slot;
   if(!cur){ el(svg,'text',{x:(x0+x1)/2,y:85,'text-anchor':'middle','font-size':12,fill:'#6f7f7a'},'لا توجد بيانات مطابقة للفلاتر'); return; }
   const all=[...cur,...(prev||[]),...(tgt===null?[]:[tgt])];
   const step=Math.max(5,Math.ceil((Math.max(...all)-Math.min(...all)+10)/5/5)*5);
@@ -1442,7 +1476,7 @@ function drawTopCards(A){
   ['A','B'].forEach(k=>{ const x=X[k], sh=div(x.b,tb)*100;
     $('b'+k).textContent=fm(x.b); $('c'+k).textContent=fm(x.coll); $('r'+k).textContent=x.b?P(x.coll/x.b*100):'—';
     $('g'+k).style.width=sh+'%'; $('p'+k).innerHTML='<b>'+P(sh)+'</b> من إجمالي المفوتر'; });
-  $('goEnt').title=top&&top.v>0?'أعلى بلدية تحصيلاً: '+top.n+' ('+f2(top.v/1e6)+' مليون) — اضغط لعرض التفاصيل':'عرض التفاصيل';
+
 }
 /* جدول الجهات */
 let ENT_SRC='mom', ENT_YEAR=CY(), ENT_SORT={k:'b',d:-1}, ENT_D=[], ENT_PERIOD='year', ENT_SLICE=DATA_ASOF.m||1, ENT_CHART_MONTH=DATA_ASOF.m||1, ENT_CHART_EI=null, ENT_MONTH_BEST=new Map(), ENT_VIEW='municipality', ENT_SELECTED=new Set(ENT.map((e,i)=>e.am?null:i).filter(i=>i!==null));
@@ -1496,9 +1530,9 @@ function drawMonthlyMunicipalities(){
 }
 $('et').addEventListener('click',e=>{const month=e.target.closest('button[data-month-choice]');if(month){ENT_CHART_MONTH=+month.dataset.monthChoice;drawEnts();return;}const city=e.target.closest('.monthly-city-hit');if(city){ENT_CHART_EI=+city.dataset.ei;drawEnts();return;}const th=e.target.closest('th[data-s]');if(!th)return;e.stopPropagation();const c=th.dataset.s;ENT_SORT=ENT_SORT.k===c?{k:c,d:-ENT_SORT.d}:{k:c,d:c==='n'?1:-1};drawEnts();});function hideEntTable(){ $('entOverlay').hidden=true; $('goEnt').setAttribute('aria-expanded','false'); document.body.classList.remove('table-open'); }
 function closeEntTable(){ if(location.hash==='#entities'){history.back();return;} hideEntTable(); }
-function showEntTable(view){ENT_VIEW=view==='years'?'years':'municipality';const years=ENT_VIEW==='years';$('entTitle').textContent=years?'إيرادات الأمانة حسب السنة':ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=years?'تفاصيل المفوتر والتحصيل والمستهدف لكل سنة':ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';if(years){ENT_PERIOD='year';$('entPeriodTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.period==='year'));entPeriodOptions();}entYearOptions();syncEntViewControls();history.pushState({entityTable:true},'','#entities');$('entOverlay').hidden=false;$('goEnt').setAttribute('aria-expanded','true');document.body.classList.add('table-open');drawEnts();$('entClose').focus();}$('goEnt').addEventListener('click',e=>{e.stopPropagation();openFinancialDetails(false);});
+function showEntTable(view){ENT_VIEW=view==='years'?'years':'municipality';const years=ENT_VIEW==='years';$('entTitle').textContent=years?'إيرادات الأمانة حسب السنة':ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=years?'تفاصيل المفوتر والتحصيل والمستهدف لكل سنة':ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';if(years){ENT_PERIOD='year';$('entPeriodTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.period==='year'));entPeriodOptions();}entYearOptions();syncEntViewControls();history.pushState({entityTable:true},'','#entities');$('entOverlay').hidden=false;$('goEnt').setAttribute('aria-expanded','true');document.body.classList.add('table-open');drawEnts();$('entClose').focus();}$('goEnt').addEventListener('click',e=>{e.stopPropagation();openFinancialDetails();});
 $('entViewSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;ENT_VIEW=b.dataset.view;if(ENT_VIEW==='monthly'&&ENT_YEAR==='all')ENT_YEAR=CY();entYearOptions();syncEntViewControls();$('entTitle').textContent=ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';drawEnts();});
-$('entMonthlyCards').addEventListener('click',e=>{const mb=e.target.closest('button[data-month-choice]');if(mb){ENT_CHART_MONTH=+mb.dataset.monthChoice;drawEnts();return;}const b=e.target.closest('.monthly-city-hit');if(!b)return;ENT_CHART_EI=+b.dataset.ei;drawEnts();});$('goEntA').addEventListener('click',e=>{e.stopPropagation();openFinancialDetails(true);});
+$('entMonthlyCards').addEventListener('click',e=>{const mb=e.target.closest('button[data-month-choice]');if(mb){ENT_CHART_MONTH=+mb.dataset.monthChoice;drawEnts();return;}const b=e.target.closest('.monthly-city-hit');if(!b)return;ENT_CHART_EI=+b.dataset.ei;drawEnts();});
 $('bigA').addEventListener('click',()=>showEntTable('years'));
 $('entClose').addEventListener('click',closeEntTable);
 $('entOverlay').addEventListener('click',e=>{if(e.target===$('entOverlay'))closeEntTable();});
@@ -1636,7 +1670,7 @@ function debtSeries(yr){
 }
 const seg=$('srcSeg');
 seg.querySelectorAll('[data-k]').forEach(s=>{s.onclick=ev=>{ev.stopPropagation();
-  seg.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===s)); SRC=s.dataset.k; render();
+  seg.querySelectorAll('[data-k]').forEach(x=>{x.classList.toggle('on',x===s);x.setAttribute('aria-pressed',String(x===s))}); SRC=s.dataset.k; render();
 };});
 const qs=$('qSeg');
 qs.querySelectorAll('[data-k]').forEach(s=>{s.onclick=ev=>{ev.stopPropagation();
@@ -2149,7 +2183,11 @@ body:has(#finView[open]){overflow:hidden}
 .exSum{color:#0c534c;font-size:17px;text-align:left}
 @media(max-width:650px){.r5Main .rvCat>strong{font-size:11px;padding-inline:1px}.r5Main .rvStack b,.r5Main .rvStack i{font-size:10px}.r5Main .rvStack{width:74%}.exRow{grid-template-columns:1fr 1.15fr 48px;font-size:12px;gap:8px;padding:6px 3px}.exSum{font-size:13px}}
 </style>
-<dialog id="finView" dir="rtl" aria-labelledby="fvHeading">
+<style>.billed-summary #goEnt{background:#117a4b;color:#fff;border:1px solid #117a4b;border-radius:9px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;position:relative;z-index:2;line-height:1.45}
+.billed-summary #goEnt:hover{background:#075d39;color:#fff}
+.bigs>.big .bx2>.ch{flex:1}
+@media(min-width:1131px){#fvCharts{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}}
+@media(min-width:1131px) and (max-width:1350px){.exRow{gap:9px;font-size:13px;grid-template-columns:30% 1fr 60px;padding-inline:5px}}</style><dialog id="finView" dir="rtl" aria-labelledby="fvHeading">
 <div class="fvWrap">
 <div class="fvHead"><div><strong id="fvHeading">التفاصيل المالية</strong><br><small>القيم بمليون ريال · اختر البند الرئيسي داخل كل رسم فرعي لعرض تفاصيله</small></div><button id="fvClose">العودة للملخص ←</button></div>
 <div class="fvFilters">
@@ -2293,8 +2331,8 @@ function draw(){
  mode=i;$('fvMWrap').hidden=i!==2;
  ids.forEach((k,j)=>$(k).setAttribute('aria-pressed',String(i===j)));draw();
 });
-let resizeTimer;window.addEventListener("resize",()=>{if(view.open){clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,160)}});view.addEventListener('change',draw);window.openFinancialDetails=am=>{
- city.value=am?String(ENT.findIndex(e=>e.am)):'all';
+let resizeTimer;window.addEventListener("resize",()=>{if(view.open){clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,160)}});view.addEventListener('change',draw);window.openFinancialDetails=()=>{
+ city.value='both';
  view.showModal();draw();view.scrollTop=0;
  history.pushState({financialDetails:true},'','#financial-details');
 };
