@@ -465,7 +465,7 @@ body{background:linear-gradient(145deg,#edf3f0,#f7f8f5);color:var(--ink)}
  .ent-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(21,43,39,.52);backdrop-filter:blur(3px)}.ent-overlay[hidden]{display:none}.ent-dialog{position:relative;width:min(1460px,96vw);height:min(920px,92vh);display:flex;flex-direction:column;padding:20px 22px 26px;background:#fff;border:1px solid #d9e6e0;border-radius:20px;box-shadow:0 24px 80px rgba(12,43,36,.3)}.ent-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:14px;border-bottom:1px solid #e5ede9}.ent-dialog-head h2{font-size:21px;color:#164844}.ent-dialog-head span{display:block;margin-top:3px;font-size:12px;color:#748582}.ent-dialog-head button{width:38px;height:38px;border:0;border-radius:10px;background:#edf2ef;color:#45534f;font-size:18px;cursor:pointer}.ent-dialog-body{flex:1;overflow:auto;margin-top:12px}.ent-dialog-body .etb{min-width:1050px}.ent-dialog-body .etb thead{position:sticky;top:0;z-index:2}.ent-dialog .src{bottom:8px}.table-open{overflow:hidden!important}
  @media(max-width:700px){.ent-overlay{padding:8px}.ent-dialog{width:100%;height:96vh;padding:12px 10px 25px;border-radius:14px}.ent-dialog-head h2{font-size:17px}.ent-dialog-body .etb{min-width:980px}}
  /* توضيح مجموع المفوتر وتوحيد ألوان ملخص المستهدف والعناوين */
- #stage{row-gap:22px}.bigs{grid-template-columns:1fr 1fr 1.18fr}.billed-summary .l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px!important}.billed-scope{font-size:10px;font-weight:600;color:#4e7969;background:rgba(255,255,255,.7);border:1px solid #d4e7dc;border-radius:999px;padding:3px 9px;white-space:nowrap}.billed-summary .v{font-size:36px!important}
+ #stage{row-gap:22px}.bigs{grid-template-columns:1.18fr 1fr 1fr}.billed-summary .l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px!important}.billed-scope{font-size:10px;font-weight:600;color:#4e7969;background:rgba(255,255,255,.7);border:1px solid #d4e7dc;border-radius:999px;padding:3px 9px;white-space:nowrap}.billed-summary .v{font-size:36px!important}
  .achievement-panel{background:linear-gradient(135deg,#f8fbf9 0%,#edf6f1 52%,#e3f0e8 100%);border:1px solid #d4e7dc;box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(29,69,64,.06)}
  .section-heading{background:linear-gradient(110deg,#edf3ef,#e4ece7)!important;border-color:#dfe8e2!important}.mid>.card h2,.bot>.card h2,.row4>.card h2{background:linear-gradient(110deg,#eaf2ee,#dfeae4)!important;color:#315b50!important;margin:-15px -18px 10px!important;padding:11px 18px!important;border-radius:15px 15px 8px 8px!important;width:calc(100% + 36px)!important;min-height:42px}.mid>.card[data-i="perf"] .phead h2{margin:-15px -18px 8px!important;width:calc(100% + 36px)!important}.card[data-i="top"]>h2{margin:-15px -18px 10px!important;width:calc(100% + 36px)!important}
  @media(max-width:900px){.bigs{grid-template-columns:1fr!important}.billed-summary .l{flex-wrap:wrap}.billed-summary .v{font-size:32px!important}.mid>.card h2,.bot>.card h2,.row4>.card h2{margin:-15px -18px 10px!important;width:calc(100% + 36px)!important}}
@@ -714,6 +714,7 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
   <div class="section-heading revenue-heading"><div><h2>أداء الإيرادات</h2><p>ملخص التحصيل ومصادر الإيراد</p></div></div>
 
   <div class="bigs">
+    <div class="k plain k3c billed-summary" data-i="k3"><div class="l"><span>إجمالي المفوتر</span><small class="billed-scope">مجموع الأمانة + البلديات</small><button type="button" id="goEnt" aria-haspopup="dialog" aria-controls="finView">عرض التفاصيل ←</button></div><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="k3"></span></div><div class="billed-meta"><div class="billed-stat"><small>إجمالي المحصّل</small><b><span class="sar"></span><span class="mn">مليون</span><span id="k3Collected">—</span></b></div><div class="billed-stat"><small>نسبة التحصيل</small><b id="k3Rate">—</b></div></div></div>
     <div class="big a" id="bigA" data-i="bigA">
       <div class="bt"><div class="l">إجمالي إيرادات الأمانة</div><span class="pill">إجمالي المفوتر</span></div>
       <div class="bm"><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="bA"></span></div>
@@ -726,7 +727,6 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
         <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cB"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rB"></b></div></div></div>
       <div class="bf"><div class="pg"><i id="gB"></i></div><span id="pB"></span></div>
     </div>
-    <div class="k plain k3c billed-summary" data-i="k3"><div class="l"><span>إجمالي المفوتر</span><small class="billed-scope">مجموع الأمانة + البلديات</small><button type="button" id="goEnt" aria-haspopup="dialog" aria-controls="finView">عرض التفاصيل ←</button></div><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="k3"></span></div><div class="billed-meta"><div class="billed-stat"><small>إجمالي المحصّل</small><b><span class="sar"></span><span class="mn">مليون</span><span id="k3Collected">—</span></b></div><div class="billed-stat"><small>نسبة التحصيل</small><b id="k3Rate">—</b></div></div></div>
   </div>
 
 <style>@media(min-width:1101px){body #stage{grid-template-rows:52px 40px 38px 196px auto auto auto 38px 148px auto auto!important}}
@@ -2274,10 +2274,10 @@ function hierarchy(rows,groups,exec,main=true){
   const max=Math.max(1,...series.flat().map(r=>r.ce));
   function quantity(r,current){
    const entries=Object.entries(r.byIssue).filter(([yr])=>(+yr===+year.value)===current);
-   return !entries.length||entries.some(([,x])=>x.missing)?'—':f0(entries.reduce((n,[,x])=>n+x.count,0));
+   return !entries.length||entries.some(([,x])=>x.missing)?null:f0(entries.reduce((n,[,x])=>n+x.count,0));
   }
   return `<div class="exCompare">${rs.map(r=>`<div class="exRow"><strong>${r.n}</strong>
-   <div class="exSplit"><div class="exValues">${parts(r).map((v,j)=>`<b dir="ltr">${money(v)} <small>(${quantity(r,j===0)})</small></b>`).join('')}</div>
+   <div class="exSplit"><div class="exValues">${parts(r).map((v,j)=>{const count=quantity(r,j===0);return `<b dir="ltr">${money(v)}${count===null?"":` <small>(${count})</small>`}</b>`}).join('')}</div>
    <div class="exBand">${parts(r).map((v,j)=>`<i style="width:${100*v/max}%;background:${colors[j]};min-width:${v>0?2:0}px"></i>`).join('')}</div></div>
    <b class="exSum">${money(r.ce)}</b></div>`).join('')}</div>`;
  }
@@ -2286,7 +2286,7 @@ function hierarchy(rows,groups,exec,main=true){
  const plots=series.map((rs,i)=>`${quarterly?`<div class="r5Q">${qNames[i]} <b>${money(rs.reduce((s,r)=>s+value(r),0))}</b></div>`:''}${main?(exec?executionBars(rs):graph(rs,peak)):`<div class="r5Scroll"><div style="min-width:${rs.length*(rs.length>9?83:99)}px">${graph(rs,peak)}</div></div>`}`).join('');
  return `<section class="fvBox rvSection ${main?'r5Main':'r5Sub'} ${data.length>9?'r5Many':''} ${quarterly?'r5Quarter':''}">
  <div class="fvTitle">${title}${filter}</div>
- <div class="fvKey">${legend(names,colors)}<small>${exec?(main?'المبلغ (عدد الأوامر) · (—) غير متاح':''):'كُبّرت الأجزاء الصغيرة لقراءة قيمها'}</small><b>الإجمالي ${money(total)}</b></div>${plots}</section>`;
+ <div class="fvKey">${legend(names,colors)}${exec && main ? '<small>المبلغ (عدد الأوامر)</small>' : ''}<b>الإجمالي ${money(total)}</b></div>${plots}</section>`;
 }
 const detailChoices=[0,0];
 $('fvCharts').addEventListener('change',event=>{
