@@ -2182,12 +2182,40 @@ body:has(#finView[open]){overflow:hidden}
 .exBand i+i{background:#cf812e}
 .exSum{color:#0c534c;font-size:17px;text-align:left}
 @media(max-width:650px){.r5Main .rvCat>strong{font-size:11px;padding-inline:1px}.r5Main .rvStack b,.r5Main .rvStack i{font-size:10px}.r5Main .rvStack{width:74%}.exRow{grid-template-columns:1fr 1.15fr 48px;font-size:12px;gap:8px;padding:6px 3px}.exSum{font-size:13px}}
+.yrRow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(var(--yrs),minmax(0,1fr)) .75fr;gap:8px;align-items:center;padding:9px 6px;min-height:57px;text-align:center;font-size:14px;border-bottom:1px solid #e2ece8}
+.yrRow strong{text-align:right;line-height:1.45;font-size:13px}
+.yrRow:nth-child(odd){background:#f5f9f8}
+.yrRow.yrTitle{min-height:36px;color:#125d51;background:#e5f1ec;border-radius:9px}
+.yrRow>b:last-child{color:#095e52}
+.yrCell{font-weight:700}
+#finView .yrCell small{font-size:12px;font-weight:500;color:#58716a}
+.yrCell div{display:flex;background:#e4ece9;border-radius:5px;height:6px;margin-top:6px}
+.yrCell i{border-radius:5px}
+@media(max-width:600px){.yrRow{grid-template-columns:repeat(var(--yrs),1fr) .85fr;font-size:12px}.yrRow strong{grid-column:1/-1}}
 </style>
 <style>.billed-summary #goEnt{background:#117a4b;color:#fff;border:1px solid #117a4b;border-radius:9px;padding:6px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;position:relative;z-index:2;line-height:1.45}
 .billed-summary #goEnt:hover{background:#075d39;color:#fff}
 .bigs>.big .bx2>.ch{flex:1}
 @media(min-width:1131px){#fvCharts{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}}
-@media(min-width:1131px) and (max-width:1350px){.exRow{gap:9px;font-size:13px;grid-template-columns:30% 1fr 60px;padding-inline:5px}}</style><dialog id="finView" dir="rtl" aria-labelledby="fvHeading">
+@media(min-width:1131px) and (max-width:1350px){.exRow{gap:9px;font-size:13px;grid-template-columns:30% 1fr 60px;padding-inline:5px}}.yrRow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(var(--yrs),minmax(0,1fr)) .75fr;gap:8px;align-items:center;padding:9px 6px;min-height:57px;text-align:center;font-size:14px;border-bottom:1px solid #e2ece8}
+.yrRow strong{text-align:right;line-height:1.45;font-size:13px}
+.yrRow:nth-child(odd){background:#f5f9f8}
+.yrRow.yrTitle{min-height:36px;color:#125d51;background:#e5f1ec;border-radius:9px}
+.yrRow>b:last-child{color:#095e52}
+.yrCell{font-weight:700}
+#finView .yrCell small{font-size:12px;font-weight:500;color:#58716a}
+.yrCell div{display:flex;background:#e4ece9;border-radius:5px;height:6px;margin-top:6px}
+.yrCell i{border-radius:5px}
+@media(max-width:600px){.yrRow{grid-template-columns:repeat(var(--yrs),1fr) .85fr;font-size:12px}.yrRow strong{grid-column:1/-1}}
+</style><style>#finView .rvReadable{width:68%;max-width:78px}@media(min-width:651px){#finView .r5Main .rvReadable,#finView .r5Sub .rvReadable{width:59%;max-width:68px}}
+#finView .rvReadable i{display:grid;place-items:center;color:white;font-size:13px;font-weight:700;font-style:normal;line-height:1;border-top:1px solid #fff8}
+#finView .rvReadable i:nth-of-type(3){color:#342006}
+#finView .rvReadable b{font-size:14px}
+
+#finView .exValues small{font-size:11px}
+#finView .r5Main .fvKey{gap:6px 10px}
+#finView .r5Main .fvKey small{font-size:11px}
+@media(max-width:650px){#finView .rvReadable{width:92%}#finView .rvReadable i,#finView .rvReadable b{font-size:10px}#finView .exValues small{display:block}}</style><dialog id="finView" dir="rtl" aria-labelledby="fvHeading">
 <div class="fvWrap">
 <div class="fvHead"><div><strong id="fvHeading">التفاصيل المالية</strong><br><small>القيم بمليون ريال · اختر البند الرئيسي داخل كل رسم فرعي لعرض تفاصيله</small></div><button id="fvClose">العودة للملخص ←</button></div>
 <div class="fvFilters">
@@ -2213,7 +2241,7 @@ month.innerHTML=options(MONTHS.map((m,i)=>[i+1,m]));
 let mode=0;
 const coll=r=>r.cc+r.cd+r.ce;
 const labels=['أساس الاستحقاق','مديونيات','أوامر تنفيذ'];
-const inks=['#09695c','#4085ae','#da9639'];
+const inks=['#09695c','#326f95','#da9639'];
 const fmt=v=>v>0&&v<5000?'&lt;0.01':f2(v/1e6);
 const legend=(ns,colors)=>ns.map((n,i)=>`<span><i style="--ink:${colors[i]}"></i>${n}</span>`).join('');
 const qNames=['الربع الأول','الربع الثاني','الربع الثالث','الربع الرابع'];
@@ -2222,45 +2250,43 @@ const money=v=>`<bdi dir="ltr">${fmt(v)}</bdi>`;
 const periodText=()=>[year.value,mode===1?'الأرباع الأربعة':mode===2?MONTHS[month.selectedIndex]:'سنوي'].join(' · ');
 function hierarchy(rows,groups,exec,main=true){
  const colors=exec?['#127367','#cf812e']:inks;
- const names=exec?['فواتير السنة نفسها','فواتير أعوام سابقة']:labels;
- const prev=!exec&&YEARS.includes(+year.value-1),quarterly=mode===1;
+ const names=exec?['فواتير '+year.value,'فواتير الأعوام السابقة']:labels;
+ const quarterly=mode===1;
  const value=r=>exec?r.ce:coll(r);
  const parts=r=>exec?[r.now,r.old]:[r.cc,r.cd,r.ce];
  
  const clean=n=>n.replace(/-\d+$/,'');
- const key=(n,c)=>`<span class="rvKey"><i style="background:${c}"></i>${n}</span>`;
- function graph(data,peak,isQuarter){
-  const height=main?231:120+(quarterly?0:34);
-  const h=v=>height*v/peak;
-  const points=data.map((r,i)=>[100-(i+.5)*100/data.length,height-h(r.prev)]);
-  const line=prev?`<svg class="rvCurve" viewBox="0 0 100 ${height}" preserveAspectRatio="none"><polyline fill="none" stroke="#86aa32" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${points.map(p=>p.join(',')).join(' ')}"/></svg>`:'';
-  return `<div class="rvPlot" style="--high:${height}px">${data.map((r,i)=>{
+ function graph(data,peak){
+  const height=main?235:quarterly?155:185;
+  return `<div class="rvPlot" style="--high:${height}px">${data.map(r=>{
    const vals=parts(r);
-   const bar=(v,j)=>`<i style="background:${colors[j]};height:${v?Math.max(.5,h(v)):0}px">${main&&h(v)>=24?`<span style="position:relative;z-index:3;background:${colors[j]};padding:0 1px;border-radius:3px">${money(v)}</span>`:''}</i>`;
-   const bars=exec?vals.map((v,j)=>`<div class="rvSingle"><b style="color:${j?'#975514':'#0a5b52'}">${money(v)}</b>${bar(v,j)}</div>`).join(''):`<div class="rvStack"><b style="margin-bottom:${main&&prev&&Math.abs(h(r.prev)-h(value(r)))<22?Math.max(8,h(r.prev)-h(value(r))+8):5}px">${money(value(r))}</b>${vals.map(bar).join('')}</div>`;
-   return `<div class="rvCat"><div class="rvSticks">${bars}${prev?`<em style="bottom:${h(r.prev)}px"></em>`:''}</div><strong>${isQuarter?qNames[i]:clean(r.n)}</strong>
-   ${exec||main?'':`<div class="rvValues">${vals.map((v,j)=>key(money(v),colors[j])).join('')}${prev?key(money(r.prev),'#82a62d'):''}</div>`}</div>`
-  }).join('')}${line}</div>`;
+   const single=(v,j)=>`<div class="rvSingle"><b style="color:${j?'#975514':'#0a5b52'}">${money(v)}</b><i style="background:${colors[j]};height:${v?Math.max(.5,height*v/peak):0}px"></i></div>`;
+   const stack=(v,j)=>v>0?`<i style="background:${colors[j]};height:${24+(height-72)*v/peak}px">${money(v)}</i>`:'';
+   const bars=exec?vals.map(single).join(''):`<div class="rvStack rvReadable"><b>${money(value(r))}</b>${vals.map(stack).join('')}</div>`;
+   return `<div class="rvCat"><div class="rvSticks">${bars}</div><strong>${clean(r.n)}</strong></div>`;
+  }).join('')}</div>`;
  }
  const index=+exec,choice=detailChoices[index],data=main?rows:groups[choice];
  const total=data.reduce((v,r)=>v+value(r),0);
  const title=(exec?'محصّل أوامر التنفيذ':'مصادر التحصيل')+' حسب البند '+(main?'الرئيسي':'الفرعي');
  const filter=main?'':`<label>البند الرئيسي <select data-detail="${index}" aria-label="البند الرئيسي · ${title}">${rows.map((r,i)=>`<option value="${i}" ${i===choice?'selected':''}>${r.n}</option>`).join('')}</select></label>`;
  function executionBars(rs){
-  return `<div class="exCompare">${rs.map(r=>{
-   const pct=r.ce?100*r.now/r.ce:0;
-   return `<div class="exRow"><strong>${r.n}</strong>
-   <div class="exSplit"><div class="exValues"><b>${money(r.now)}</b><b>${money(r.old)}</b></div>
-   <div class="exBand" aria-label="حصة فواتير السنة نفسها ${pct.toFixed(1)}%"><i style="width:${pct}%"></i><i style="width:${r.ce?100-pct:0}%"></i></div></div>
-   <b class="exSum">${money(r.ce)}</b></div>`
-  }).join('')}</div>`;
+  const max=Math.max(1,...series.flat().map(r=>r.ce));
+  function quantity(r,current){
+   const entries=Object.entries(r.byIssue).filter(([yr])=>(+yr===+year.value)===current);
+   return !entries.length||entries.some(([,x])=>x.missing)?'—':f0(entries.reduce((n,[,x])=>n+x.count,0));
+  }
+  return `<div class="exCompare">${rs.map(r=>`<div class="exRow"><strong>${r.n}</strong>
+   <div class="exSplit"><div class="exValues">${parts(r).map((v,j)=>`<b dir="ltr">${money(v)} <small>(${quantity(r,j===0)})</small></b>`).join('')}</div>
+   <div class="exBand">${parts(r).map((v,j)=>`<i style="width:${100*v/max}%;background:${colors[j]};min-width:${v>0?2:0}px"></i>`).join('')}</div></div>
+   <b class="exSum">${money(r.ce)}</b></div>`).join('')}</div>`;
  }
  const series=quarterly?qNames.map((n,i)=>data.map(r=>r.parts[i])):[data];
- const peak=Math.max(1,...series.flat().map(r=>exec?Math.max(r.now,r.old):Math.max(value(r),prev?r.prev:0)));
- const plots=series.map((rs,i)=>`${quarterly?`<div class="r5Q">${qNames[i]} <b>${money(rs.reduce((s,r)=>s+value(r),0))}</b></div>`:''}${main?(exec?executionBars(rs):graph(rs,peak,false)):`<div class="r5Scroll"><div style="min-width:${rs.length*(rs.length>9?83:99)}px">${graph(rs,peak,false)}</div></div>`}`).join('');
+ const peak=Math.max(1,...series.flat().map(r=>exec?Math.max(r.now,r.old):value(r)));
+ const plots=series.map((rs,i)=>`${quarterly?`<div class="r5Q">${qNames[i]} <b>${money(rs.reduce((s,r)=>s+value(r),0))}</b></div>`:''}${main?(exec?executionBars(rs):graph(rs,peak)):`<div class="r5Scroll"><div style="min-width:${rs.length*(rs.length>9?83:99)}px">${graph(rs,peak)}</div></div>`}`).join('');
  return `<section class="fvBox rvSection ${main?'r5Main':'r5Sub'} ${data.length>9?'r5Many':''} ${quarterly?'r5Quarter':''}">
  <div class="fvTitle">${title}${filter}</div>
- <div class="fvKey">${legend(names,colors)}${main&&exec?'<small>الأشرطة تبيّن النسب</small>':''}${prev?legend(['إجمالي '+(+year.value-1)],['#82a62d']):''}<b>الإجمالي ${money(total)}</b></div>${plots}</section>`;
+ <div class="fvKey">${legend(names,colors)}<small>${exec?(main?'المبلغ (عدد الأوامر) · (—) غير متاح':''):'كُبّرت الأجزاء الصغيرة لقراءة قيمها'}</small><b>الإجمالي ${money(total)}</b></div>${plots}</section>`;
 }
 const detailChoices=[0,0];
 $('fvCharts').addEventListener('change',event=>{
@@ -2292,7 +2318,7 @@ function draw(){
  const y=+year.value,q=mode===1,m=mode===2?+month.value:0,municipal=tableSrc.value==='mom';
  const selected=i=>city.value==='both'||(city.value==='all'?!ENT[i].am:i===+city.value);
  const factor=ENT.reduce((v,e,i)=>v+(selected(i)?e.w:0),0)/WSUM*TF[y]/(q?4:m?12:1);
- const blank=n=>({n,b:0,cc:0,cd:0,ce:0,now:0,old:0,t:0,prev:0});
+ const blank=n=>({n,byIssue:{},b:0,cc:0,cd:0,ce:0,now:0,old:0,t:0,prev:0});
  const municipalFactor=ENT.reduce((v,e)=>v+(e.am?0:e.w),0)/WSUM*TF[y]/(q?4:m?12:1);const targets=[true,false].map(mom=>ITEMS.reduce((s,it)=>s+it.tg*(mom?it.tm:1)*municipalFactor,0));
  const rows=ITEMS.map(it=>({...blank(it.n),t:it.tg*(municipal?it.tm:1)*factor}));
  const groups=ITEMS.map(it=>it.subs.map(([n])=>blank(n)));
@@ -2303,15 +2329,21 @@ function draw(){
   const py=Math.floor(r.pk/100),pm=r.pk%100;
   const issued=r.y===y&&inPeriod(r.m),paid=py===y&&inPeriod(pm),past=py===y-1&&inPeriod(pm);
   if(!issued&&!paid&&!past)continue;
-  const add=a=>{   if(q){
+  const addExecution=a=>{
+    if(!(r.ce>0))return;
+    const x=a.byIssue[r.y]??={sum:0,count:0,missing:false};
+    x.sum+=r.ce;
+    if(Number.isInteger(r.executionCount))x.count+=r.executionCount;
+    else x.missing=true;
+  };  const add=a=>{   if(q){
     if(issued)a.parts[Math.floor((r.m-1)/3)].b+=r.b;
     const slice=a.parts[Math.floor((pm-1)/3)];
     if(past)slice.prev+=coll(r);
-    if(paid){slice.cc+=r.cc;slice.cd+=r.cd;slice.ce+=r.ce;slice[r.y===y?'now':'old']+=r.ce}
+    if(paid){addExecution(slice);slice.cc+=r.cc;slice.cd+=r.cd;slice.ce+=r.ce;slice[r.y===y?'now':'old']+=r.ce}
    }
    if(issued)a.b+=r.b;
    if(past)a.prev+=coll(r);
-   if(paid){a.cc+=r.cc;a.cd+=r.cd;a.ce+=r.ce;a[r.y===y?'now':'old']+=r.ce}
+   if(paid){addExecution(a);a.cc+=r.cc;a.cd+=r.cd;a.ce+=r.ce;a[r.y===y?'now':'old']+=r.ce}
   };
   add(entities[r.e]);if(!selected(r.e))continue;add(rows[r.i]);add(groups[r.i][r.s]);
  }
