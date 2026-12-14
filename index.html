@@ -695,13 +695,13 @@ body.sustain-page-open{overflow:hidden;min-height:100vh;height:100vh;background:
     <div class="big a" id="bigA" data-i="bigA">
       <div class="bt"><div class="l">إجمالي إيرادات الأمانة</div><span class="pill">إجمالي المفوتر</span></div>
       <div class="bm"><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="bA"></span></div>
-        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cA"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rA"></b></div><button type="button" class="go" id="goEntA" aria-label="عرض جدول السنوات">عرض جدول الجهات ↓</button></div></div>
+        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cA"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rA"></b></div><button type="button" class="go" id="goEntA" aria-label="عرض التفاصيل">عرض التفاصيل ↓</button></div></div>
       <div class="bf"><div class="pg"><i id="gA"></i></div><span id="pA"></span></div>
     </div>
     <div class="big b" data-i="bigB">
       <div class="bt"><div class="l">إجمالي إيرادات البلديات</div><span class="pill">إجمالي المفوتر</span></div>
       <div class="bm"><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="bB"></span></div>
-        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cB"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rB"></b></div><button type="button" class="go" id="goEnt" aria-expanded="false">عرض جدول الجهات ↓</button></div></div>
+        <div class="bx2"><div class="ch"><small>المحصّل</small><b><span id="cB"></span> <i>مليون</i></b></div><div class="ch"><small>نسبة التحصيل</small><b id="rB"></b></div><button type="button" class="go" id="goEnt" aria-expanded="false">عرض التفاصيل ↓</button></div></div>
       <div class="bf"><div class="pg"><i id="gB"></i></div><span id="pB"></span></div>
     </div>
     <div class="k plain k3c billed-summary" data-i="k3"><div class="l"><span>إجمالي المفوتر</span><small class="billed-scope">مجموع الأمانة + البلديات</small></div><div class="v"><span class="sar"></span><span class="mn">مليون</span><span id="k3"></span></div><div class="billed-meta"><div class="billed-stat"><small>إجمالي المحصّل</small><b><span class="sar"></span><span class="mn">مليون</span><span id="k3Collected">—</span></b></div><div class="billed-stat"><small>نسبة التحصيل</small><b id="k3Rate">—</b></div></div></div>
@@ -1442,7 +1442,7 @@ function drawTopCards(A){
   ['A','B'].forEach(k=>{ const x=X[k], sh=div(x.b,tb)*100;
     $('b'+k).textContent=fm(x.b); $('c'+k).textContent=fm(x.coll); $('r'+k).textContent=x.b?P(x.coll/x.b*100):'—';
     $('g'+k).style.width=sh+'%'; $('p'+k).innerHTML='<b>'+P(sh)+'</b> من إجمالي المفوتر'; });
-  $('goEnt').title=top&&top.v>0?'أعلى بلدية تحصيلاً: '+top.n+' ('+f2(top.v/1e6)+' مليون) — اضغط لعرض جدول الجهات':'عرض جدول الجهات';
+  $('goEnt').title=top&&top.v>0?'أعلى بلدية تحصيلاً: '+top.n+' ('+f2(top.v/1e6)+' مليون) — اضغط لعرض التفاصيل':'عرض التفاصيل';
 }
 /* جدول الجهات */
 let ENT_SRC='mom', ENT_YEAR=CY(), ENT_SORT={k:'b',d:-1}, ENT_D=[], ENT_PERIOD='year', ENT_SLICE=DATA_ASOF.m||1, ENT_CHART_MONTH=DATA_ASOF.m||1, ENT_CHART_EI=null, ENT_MONTH_BEST=new Map(), ENT_VIEW='municipality', ENT_SELECTED=new Set(ENT.map((e,i)=>e.am?null:i).filter(i=>i!==null));
@@ -1496,9 +1496,9 @@ function drawMonthlyMunicipalities(){
 }
 $('et').addEventListener('click',e=>{const month=e.target.closest('button[data-month-choice]');if(month){ENT_CHART_MONTH=+month.dataset.monthChoice;drawEnts();return;}const city=e.target.closest('.monthly-city-hit');if(city){ENT_CHART_EI=+city.dataset.ei;drawEnts();return;}const th=e.target.closest('th[data-s]');if(!th)return;e.stopPropagation();const c=th.dataset.s;ENT_SORT=ENT_SORT.k===c?{k:c,d:-ENT_SORT.d}:{k:c,d:c==='n'?1:-1};drawEnts();});function hideEntTable(){ $('entOverlay').hidden=true; $('goEnt').setAttribute('aria-expanded','false'); document.body.classList.remove('table-open'); }
 function closeEntTable(){ if(location.hash==='#entities'){history.back();return;} hideEntTable(); }
-function showEntTable(view){ENT_VIEW=view==='years'?'years':'municipality';const years=ENT_VIEW==='years';$('entTitle').textContent=years?'إيرادات الأمانة حسب السنة':ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=years?'تفاصيل المفوتر والتحصيل والمستهدف لكل سنة':ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';if(years){ENT_PERIOD='year';$('entPeriodTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.period==='year'));entPeriodOptions();}entYearOptions();syncEntViewControls();history.pushState({entityTable:true},'','#entities');$('entOverlay').hidden=false;$('goEnt').setAttribute('aria-expanded','true');document.body.classList.add('table-open');drawEnts();$('entClose').focus();}$('goEnt').addEventListener('click',e=>{e.stopPropagation();showEntTable('municipality');});
+function showEntTable(view){ENT_VIEW=view==='years'?'years':'municipality';const years=ENT_VIEW==='years';$('entTitle').textContent=years?'إيرادات الأمانة حسب السنة':ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=years?'تفاصيل المفوتر والتحصيل والمستهدف لكل سنة':ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';if(years){ENT_PERIOD='year';$('entPeriodTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.period==='year'));entPeriodOptions();}entYearOptions();syncEntViewControls();history.pushState({entityTable:true},'','#entities');$('entOverlay').hidden=false;$('goEnt').setAttribute('aria-expanded','true');document.body.classList.add('table-open');drawEnts();$('entClose').focus();}$('goEnt').addEventListener('click',e=>{e.stopPropagation();openFinancialDetails(false);});
 $('entViewSwitch').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(!b)return;ENT_VIEW=b.dataset.view;if(ENT_VIEW==='monthly'&&ENT_YEAR==='all')ENT_YEAR=CY();entYearOptions();syncEntViewControls();$('entTitle').textContent=ENT_VIEW==='monthly'?'تحليل إيرادات البلديات شهريًا':'ملخص إيرادات البلديات';$('entSubtitle').textContent=ENT_VIEW==='monthly'?'المفوتر والمحصّل وغير المحصّل لكل بلدية عبر أشهر السنة':'تفاصيل الإيرادات حسب السنة والفترة والبلدية';drawEnts();});
-$('entMonthlyCards').addEventListener('click',e=>{const mb=e.target.closest('button[data-month-choice]');if(mb){ENT_CHART_MONTH=+mb.dataset.monthChoice;drawEnts();return;}const b=e.target.closest('.monthly-city-hit');if(!b)return;ENT_CHART_EI=+b.dataset.ei;drawEnts();});$('goEntA').addEventListener('click',e=>{e.stopPropagation();showEntTable('years');});
+$('entMonthlyCards').addEventListener('click',e=>{const mb=e.target.closest('button[data-month-choice]');if(mb){ENT_CHART_MONTH=+mb.dataset.monthChoice;drawEnts();return;}const b=e.target.closest('.monthly-city-hit');if(!b)return;ENT_CHART_EI=+b.dataset.ei;drawEnts();});$('goEntA').addEventListener('click',e=>{e.stopPropagation();openFinancialDetails(true);});
 $('bigA').addEventListener('click',()=>showEntTable('years'));
 $('entClose').addEventListener('click',closeEntTable);
 $('entOverlay').addEventListener('click',e=>{if(e.target===$('entOverlay'))closeEntTable();});
@@ -1904,7 +1904,405 @@ $('sustainModal').addEventListener('click',e=>{if(e.target.closest('[data-sustai
 try{ new ResizeObserver(()=>fit()).observe(document.getElementById('stage')); }catch(e){}
 addEventListener('load',()=>setTimeout(fit,50));
 </script>
-</body>
+<style>
+body:has(#finView[open]){overflow:hidden}
+#finView{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#eff5f2;color:#183f40;font:inherit;overflow:auto;overscroll-behavior:contain}
+#finView *{box-sizing:border-box}
+#finView button,#finView select{font:inherit;color:inherit;cursor:pointer;border:1px solid #d3e5dd;border-radius:10px;background:white;padding:8px 12px;min-height:42px}
+#finView button:hover{background:#e0f0eb}
+#finView button[aria-pressed=true],#finView #fvClose{background:#176b66;color:white;font-weight:700}
+#finView .fvWrap{max-width:1800px;margin:auto;padding:20px 2.5% 45px;font-size:15px}
+.fvHead,.fvFilters,.fvKey,.fvCaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fvHead,.fvCaption{justify-content:space-between}
+.fvHead{margin-bottom:16px}
+.fvHead strong{font-size:25px;color:#105c55}
+#finView small{color:#607e7b;font-size:13px}
+.fvFilters,.fvBox{background:white;border:1px solid #dae8e2;box-shadow:0 5px 16px #214c3c09;border-radius:17px}
+.fvFilters{padding:13px 18px;align-items:end}
+.fvFilters>label,.fvFilters>div{flex:1;min-width:165px;display:grid;gap:5px;color:#496966;font-size:14px}
+.fvFilters select{width:100%}
+#finView [hidden]{display:none}
+#finView .fvPair{display:flex;background:#f5f9f7;border:1px solid #d3e5dd;border-radius:11px;padding:3px}
+#finView .fvPair button{min-height:34px;padding:4px;flex:1;background:transparent;border:0}
+#finView .fvPair button[aria-pressed=true]{background:#176b66}
+.fvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+.fvBox{padding:0 17px 16px;min-width:0}
+.fvTitle{background:linear-gradient(105deg,#136c64,#358977);color:white;margin:0 -9px 12px;padding:11px 16px;border-radius:12px 12px 8px 8px;font-size:17px;font-weight:800}
+.fvTitle span{float:left;font-size:14px;font-weight:500}
+.fvKey{font-size:13px;margin-bottom:8px;color:#3c6460}
+.fvKey span{display:flex;align-items:center;gap:5px}
+.fvKey i{height:10px;width:10px;border-radius:3px;background:var(--ink)}
+.fvKey b{margin-inline-start:auto;color:#0c655c}
+.fvGrid{gap:14px}.fvGrid .fvBox{padding:0 13px 9px}
+.fvGrid .fvTitle{margin:0 -6px 7px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;min-height:44px;font-size:16px}
+#finView .fvTitle select{color:#135c51;max-width:185px;font-size:13px;min-height:31px;padding:3px 8px}
+.fvKey{min-height:24px;gap:9px;font-size:12px;margin:0}
+.fvScroll{overflow-x:auto;scrollbar-width:thin}
+.fvColumns{display:flex;position:relative;margin-top:26px}
+.fvCat{flex:1;min-width:0;text-align:center;position:relative}
+.fvCat:hover,.fvCat:focus{background:#dceae655}
+.fvBars{display:flex;align-items:end;justify-content:center;gap:14px;height:132px;background:repeating-linear-gradient(to top,#dae7e4 0 1px,transparent 1px 33px)}
+.fvCol{width:28%;max-width:34px;height:100%;position:relative;display:flex;flex-direction:column-reverse;align-items:center}
+.fvCol:only-child{width:42%;max-width:52px}
+.fvCol i{width:100%;flex-shrink:0}
+.fvCol i:last-child{border-radius:4px 4px 0 0}
+.fvCol b{font-size:11px;position:absolute;z-index:3;direction:ltr;line-height:15px;background:#ffffffde;border-radius:4px;padding:0 2px}
+.fvName{font-size:12px;font-weight:700;line-height:1.45;padding:7px 3px 0;overflow-wrap:anywhere}
+#finView .fvCurve{position:absolute;top:0;right:0;width:100%;height:132px;pointer-events:none;z-index:1}
+.fvDot{display:block;position:absolute;right:50%;transform:translate(50%,-50%);width:10px;height:10px;border-radius:50%;background:white;border:3px solid #84b62f;z-index:2;pointer-events:auto}
+.fvRanks{max-height:253px;overflow:auto;scrollbar-width:thin}
+.fvRank{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:10px;font-size:13px;border-bottom:1px solid #e6efec;padding:7px 3px;min-height:52px}
+.fvRankBar{display:flex;gap:8px;align-items:center}
+.fvRankBar div{flex:1;background:#eef4f2;border-radius:8px}
+.fvRankBar i{display:block;border-radius:8px;height:9px}
+.fvRankBar b{min-width:76px;text-align:left}
+@media(max-width:560px){.fvTitle select{width:100%}.fvRank{font-size:12px}}
+.fvBox .fvCaption{padding:16px 0}
+.fvCaption strong{font-size:20px;color:#105c55}
+#finView table{width:100%;min-width:900px;border-spacing:0;border:1px solid #dae6e0;border-radius:12px;overflow:hidden;font-size:15px;border-collapse:separate}
+#finView th,#finView td{padding:12px;text-align:center;border-bottom:1px solid #deebe4;white-space:nowrap}
+#finView thead tr:first-child th{background:#095b4d;color:white;font-size:17px}
+#finView thead tr+tr th,#finView tfoot{background:#e6f0eb;font-weight:800}
+#finView tbody tr:nth-child(even){background:#f7faf8}
+#finView tbody tr:hover{background:#eef7ee}
+#finView td{direction:ltr;font-variant-numeric:tabular-nums}
+#finView tbody th,#finView tfoot th{text-align:right}
+#finView .fvRate{color:#08756a;font-weight:800}
+#finView tfoot td{border-top:2px solid #b8d5ca}
+@media(max-width:1000px){.fvGrid{grid-template-columns:1fr}}
+@media(max-width:560px){.fvLine{grid-template-columns:repeat(var(--cols),1fr)}.fvLine strong{grid-column:1/-1}.fvFilters>label,.fvFilters>div{min-width:100%}.fvTitle span{float:none;display:block}}
+.fvGrid{gap:18px;align-items:start}.fvScroll+.fvScroll{border-top:1px solid #dce9e6;margin-top:10px}
+.fvGrid .fvTitle{font-size:18px;padding:9px 14px}
+.fvGrid .fvKey{font-size:14px;gap:12px;margin:9px 0}
+.fvGrid .fvBars,#finView .fvCurve{height:196px}
+.fvGrid .fvBars{background:repeating-linear-gradient(to top,#dce9e6 0 1px,transparent 1px 49px);gap:21px}
+.fvGrid .fvCol b{font-size:14px;line-height:18px;font-weight:800}
+.fvGrid .fvName{font-size:14px;padding:10px 3px;min-height:61px}
+.fvCat{display:flex;flex-direction:column}
+.fvNumbers{margin-top:auto;font-size:14px;font-variant-numeric:tabular-nums;font-weight:700}
+.fvNumbers div{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px;background:#f5f9f7;border-bottom:1px solid white}
+.fvNumbers i{width:10px;height:10px;border-radius:3px}
+.fvNumbers div:last-child{border-radius:0 0 7px 7px}
+.fvRanks{max-height:none;overflow:visible}
+.fvGrid .fvRank{font-size:15px;min-height:62px;padding:6px 4px}
+.fvGrid .fvRankBar{line-height:24px}
+.fvGrid .fvRankBar i{height:11px}
+.fvRank:nth-child(even){background:#f7faf9}
+.fvGrid .fvRankBar b{min-width:84px}
+.fvGrid .fvScroll{padding-bottom:4px}
+.fvEtc{font-size:14px;color:#496e68;padding:4px 0}
+@media(max-width:1440px){.fvGrid{grid-template-columns:1fr}}
+@media(max-width:600px){.fvGrid .fvRank{font-size:13px}.fvGrid .fvTitle{font-size:16px}.fvGrid .fvName{font-size:13px}}
+.fvGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.fvGrid .fvBox{padding:0 13px 12px}
+.fvGrid .fvTitle{font-size:16px;min-height:50px}
+.fvGrid .fvKey{font-size:13px;min-height:26px}
+.fvGrid .fvRank{font-size:14px}
+.fvGrid .fvName,.fvNumbers{font-size:13px}
+.fvGrid .fvCol b{font-size:12px}
+.fvGrid .fvBars{gap:17px}
+.fvGrid .fvBox:has(.fvQHead){display:flex;flex-direction:column}.fvQRow:not(.fvQHead):not(.fvQTotal){flex:auto}.fvQRow{display:grid;grid-template-columns:24% repeat(4,minmax(0,1fr));align-items:stretch;border-bottom:1px solid #e1ebe7;font-size:13px}
+.fvQRow>strong{align-self:center;line-height:1.5;padding:5px;overflow-wrap:anywhere}
+.fvQRow:nth-child(even){background:#f6faf8}
+.fvQRow.fvQHead{background:#e6f1ec;color:#155e57;font-weight:800;border-radius:9px}
+.fvQHead span{text-align:center;padding:8px 0}
+.fvQCell{display:flex;flex-direction:column;justify-content:center;gap:4px;border-inline-start:1px solid #e3ece8;padding:7px 5px;text-align:center;font-variant-numeric:tabular-nums}
+.fvQCell b{direction:ltr;font-size:14px}
+.fvQCell div{display:flex;background:#e0eae6;height:7px;overflow:hidden;border-radius:5px}
+.fvQCell em{font-style:normal;font-size:12px;font-weight:700;direction:ltr}
+.fvQCell span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;direction:ltr}
+.fvQCell span i{height:7px;width:7px;border-radius:50%}
+.fvQMini{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 5px}
+.fvQRow.fvQTotal{background:#e6f1ec;color:#13544c}
+#fvTable table+table{margin-top:15px}
+@media(min-width:901px) and (max-width:1220px){.fvGrid .fvTitle{font-size:14px}.fvGrid .fvCol b{font-size:11px}.fvQRow,.fvQCell b{font-size:12px}.fvGrid .fvBars{gap:13px}.fvGrid .fvName{font-size:12px}}
+@media(max-width:900px){.fvGrid{grid-template-columns:1fr}}
+@media(max-width:550px){.fvQRow,.fvQCell b,.fvQCell em,.fvQCell span{font-size:11px}.fvQCell{padding:6px 2px}.fvGrid .fvBox{padding-inline:8px}}
+.fvGrid{align-items:start}
+.fvGrid .fvTitle span{font-size:15px;font-weight:700}
+.htPanel .fvKey{min-height:42px;margin:0;gap:10px}
+.htPanel details{border-top:1px solid #dfebe6}
+.htPanel summary{display:flex;align-items:center;cursor:pointer;list-style:none;gap:10px;padding:10px 5px}
+.htPanel summary::-webkit-details-marker{display:none}
+.htPanel summary:before{content:"+";background:#e7f3ef;color:#10665b;width:23px;flex:none;text-align:center;line-height:23px;border-radius:7px;font-size:18px;font-weight:700}
+.htPanel [open]>summary:before{content:"−";color:white;background:#156e62}
+.htPanel [open]>summary,.htPanel summary:hover{background:#f2f8f6;border-radius:9px}
+.htLine{flex:1;min-width:0;font-size:15px;font-variant-numeric:tabular-nums}
+.htName,.htNums,.htNums span,.htMeter,.htCity strong{display:flex;align-items:center;gap:7px}
+.htName,.htNums{justify-content:space-between}
+.htName b{font-size:18px;color:#0b6257}
+.htTrack,.htMeter>div{background:#e7efed;border-radius:8px;height:10px;display:flex;position:relative}
+.htTrack{margin:7px 0}
+.htTrack i:first-child{border-radius:0 7px 7px 0}
+.htTrack i:last-of-type{border-radius:7px 0 0 7px}
+.htTrack u{position:absolute;top:-3px;height:16px;width:3px;background:#789734;box-shadow:0 0 0 1px white;border-radius:3px}
+.htNums{font-size:14px;font-weight:700;flex-wrap:wrap;color:#375751}
+.htNums i{width:9px;height:9px;border-radius:3px}
+.htPrev{color:#5f7d21}.htPrev i{background:#799a32}
+.htBranch{margin:0 18px 10px 0;border-inline-start:2px solid #c8e1d9;padding:5px 15px;background:#fbfdfc}
+.htSub{color:#65837d;font-size:12px;font-weight:bold}
+.htBranch .htLine{padding:7px 0;border-bottom:1px dashed #dce9e5;font-size:14px}
+.htBranch .htLine:last-child{border:0}
+.htBranch .htName b{font-size:15px}
+.htBranch .htTrack{height:6px}
+.htBranch .htTrack u{height:12px}
+.htBranch .htNums{font-size:13px}
+.htQuarters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center}
+.htQuarters>div{background:#f4f8f7;padding:4px;border-radius:6px}
+.htQuarters .htNums{display:grid;grid-template-columns:1fr 1fr;font-size:12px;gap:3px}
+.htQuarters .htNums span{gap:3px;justify-content:center}.htQuarters .htNums i{width:6px;height:6px}
+.htCities{grid-column:1/-1}
+.htCities .fvKey small{margin-inline-start:auto}
+.htCityPair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.htCity{display:grid;grid-template-columns:33% 1fr;align-items:center;padding:7px 10px;gap:12px;border-bottom:1px solid #edf3ef;font-size:14px}
+.htCity:nth-child(odd){background:#f6faf8}
+.htCity em{font-style:normal;font-size:12px;min-width:24px;line-height:24px;background:#e3efeb;color:#276b61;border-radius:7px;text-align:center}
+.htMeter>div{flex:1;height:8px}
+.htMeter i{display:block;border-radius:8px}
+.htMeter b{width:66px;text-align:left;font-variant-numeric:tabular-nums}
+.htCityScroll{overflow:auto}.htCityQuarter{min-width:790px}
+.htCityQuarter .htCity{grid-template-columns:1.15fr repeat(4,1fr)}
+.htCityHead{background:#deeee8!important;text-align:center}
+@media(max-width:1200px){.htQuarters .htNums{grid-template-columns:1fr}.htCity{font-size:13px}.htCityPair{gap:12px}}
+@media(max-width:900px){.htCityPair{grid-template-columns:1fr;gap:0}}
+@media(max-width:560px){.htQuarters{grid-template-columns:1fr 1fr}.htName strong{font-size:13px}.htNums,.htBranch .htNums{font-size:12px}.htCity{grid-template-columns:40% 1fr;padding:6px 0}.htPanel summary{gap:5px}.htBranch{margin-right:6px;padding:6px}.htPanel .fvKey{padding:8px 0}}#fvCharts{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+#fvCharts .fvTitle{font-size:19px;padding:10px 18px}
+.rvSection{font-variant-numeric:tabular-nums}
+.rvSection .fvKey{padding:3px 10px;font-size:14px}
+.rvGroup{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;border-top:1px solid #dfe9e5;padding:18px 5px;align-items:start}
+.rvSummary{background:linear-gradient(140deg,#eff8f5,#f9fbfa);border-radius:16px;border:1px solid #dcebe5;padding:14px;position:sticky;top:6px}
+.rvHeading,.rvPart,.rvSubHead{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.rvHeading{font-size:19px;color:#0c5f54;margin:0 2px 10px;line-height:1.5}
+.rvHeading b,.rvRing b{font-size:22px;color:#114d45}
+.rvPart{padding:8px 10px;background:white;border-radius:9px;margin-top:5px;font-size:14px}
+.rvPart b{font-size:16px}
+.rvKey{display:inline-flex;gap:6px;align-items:center}
+.rvKey i{width:9px;height:9px;border-radius:3px}
+.rvRing{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;margin:8px auto 12px}
+.rvRing div{display:grid;align-content:center;text-align:center;width:96px;height:96px;background:white;border-radius:50%}
+.rvGraphs{min-width:0;align-self:center}
+.rvPlot{position:relative;display:flex;padding-top:25px;align-items:stretch}
+.rvPlot+.rvPlot{border-top:1px dashed #d3e5dd;margin-top:16px;padding-top:25px}
+.rvCurve{position:absolute;top:25px;right:0;width:100%;height:var(--high);pointer-events:none;z-index:2}
+.rvCat{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column}
+.rvSticks{position:relative;display:flex;justify-content:center;align-items:end;gap:21px;height:var(--high);background:repeating-linear-gradient(to top,#e1eae6 0 1px,transparent 1px 25%)}
+.rvSticks em{position:absolute;right:50%;transform:translate(50%,50%);width:11px;height:11px;border-radius:50%;background:white;border:3px solid #86aa32;z-index:3}
+.rvStack,.rvSingle{display:flex;flex-direction:column-reverse;align-items:center;width:30%;max-width:58px}
+.rvSingle{width:22%;max-width:38px}
+.rvSticks b{order:1;position:relative;z-index:4;background:#ffffffed;line-height:18px;font-size:14px;padding:0 3px;margin-bottom:5px;border-radius:4px}
+.rvSticks i{width:100%}
+.rvSticks i:last-of-type{border-radius:6px 6px 0 0}
+.rvCat>strong{padding:9px 6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.rvValues{display:grid;grid-template-columns:repeat(2,1fr);background:#f3f8f6;padding:6px;gap:4px 6px;border-radius:9px;margin:auto 4px 0;font-size:13px;font-weight:700}
+.rvValues .rvKey{justify-content:center}
+.rvSmall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,485px),1fr));gap:14px}
+.rvSmall>div{min-width:0;border:1px solid #dfece7;padding:10px;border-radius:12px;overflow-x:auto}
+.rvSmall .rvPlot{min-width:410px}
+.rvSmall .rvSticks b{font-size:12px}
+.rvSmall .rvValues{font-size:12px;grid-template-columns:1fr 1fr;padding:4px;gap:2px}
+.rvSmall .rvKey{gap:3px}
+.rvSubHead{color:#0e6359;font-weight:700;font-size:14px}
+@media(max-width:950px){.rvGroup{grid-template-columns:1fr;gap:10px}.rvSummary{position:static}.rvPart{padding:6px 10px}.rvRing{float:right;margin:0 0 6px 14px;width:100px;height:100px}.rvRing div{width:78px;height:78px}.rvRing b{font-size:16px}}
+@media(max-width:580px){.rvRing{float:none;margin:auto}.rvSticks b,.rvCat>strong{font-size:12px}.rvValues{font-size:12px}.rvSection .fvKey{font-size:12px}}#fvCharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#fvCharts .r5Sub{grid-column:1/-1}
+#fvCharts .fvTitle{font-size:17px;gap:7px}
+#fvCharts .fvTitle label{display:flex;align-items:center;gap:10px;font-size:14px}
+#fvCharts .fvTitle select{min-width:175px;font-size:14px}
+#fvCharts .fvKey{font-size:13px;min-height:35px;gap:10px;padding:0 3px}
+.r5Scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+.r5Donuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r5Donuts article{text-align:center;border-radius:14px;background:#f5f9f7;padding:8px 3px;border:1px solid #e6efeb}
+.r5Donuts strong{display:block;font-size:14px;line-height:1.5;color:#194843}
+.r5Donuts .rvRing{float:none;width:102px;height:102px;margin:7px auto}
+.r5Donuts .rvRing div{width:76px;height:76px;background:white}
+.r5Donuts .rvRing b{font-size:17px}
+.r5Split{display:flex;justify-content:space-evenly;font-size:14px;font-weight:700}
+.r5Main .rvCat>strong{font-size:13px}
+.r5Main .rvValues,.r5Many .rvValues{grid-template-columns:1fr;margin:0 2px;margin-top:auto;padding:4px;gap:1px;font-size:13px}
+.r5Main .rvValues{margin-top:auto}
+.r5Main .rvSticks b,.r5Many .rvSticks b{font-size:12px}
+.r5Many .rvSticks{gap:23px}
+.r5Many .rvCat>strong{font-size:12px;padding:9px 4px}
+.r5Many .rvCat:nth-child(even){background:#f1f7f54d}
+.r5Q{display:flex;justify-content:space-between;padding:5px 14px;background:#eaf4ef;color:#0c655a;border-radius:8px;font-size:14px;font-weight:bold;margin:8px 0}
+.r5Quarter .rvCat>strong{min-height:58px}
+.r5Quarter.r5Main .rvCat{padding-bottom:4px}
+@media(max-width:1130px){#fvCharts{grid-template-columns:1fr}}
+@media(max-width:600px){.r5Donuts{grid-template-columns:repeat(2,minmax(0,1fr))}#fvCharts .fvTitle{font-size:15px}#fvCharts .fvTitle select{min-width:0}}
+.r5Main .rvPlot{width:100%;padding-top:28px}
+.r5Main .rvCurve{top:28px}
+.r5Main .rvCat>strong{font-size:14px;line-height:1.45;padding:11px 3px 0;min-height:65px}
+.r5Main .rvStack{width:50%;max-width:65px}
+.r5Main .rvStack b{font-size:14px;white-space:nowrap}
+.r5Main .rvStack i{display:grid;place-items:center;font-style:normal;color:#fff;font-size:12px;font-weight:800}
+.r5Main .rvStack i:nth-of-type(3){color:#382107}
+.r5Main .fvKey{flex-wrap:wrap}
+.exCompare{display:grid;grid-template-rows:repeat(6,1fr)}
+.exRow{display:grid;grid-template-columns:minmax(125px,30%) minmax(0,1fr) 74px;gap:16px;align-items:center;min-height:54px;padding:6px 10px;border-bottom:1px solid #e5eeea;font-size:14px;font-variant-numeric:tabular-nums}
+.exRow:nth-child(odd){background:#f6faf8;border-radius:9px}
+.exRow:last-child{border:0}
+.exValues{display:flex;justify-content:space-between;color:#08685b;line-height:1.4;margin-bottom:4px}
+.exValues b:last-child{color:#a35c12}
+.exBand{display:flex;border-radius:6px;height:10px;background:#e0ebe8;overflow:hidden}
+.exBand i:first-child{background:#127367}
+.exBand i+i{background:#cf812e}
+.exSum{color:#0c534c;font-size:17px;text-align:left}
+@media(max-width:650px){.r5Main .rvCat>strong{font-size:11px;padding-inline:1px}.r5Main .rvStack b,.r5Main .rvStack i{font-size:10px}.r5Main .rvStack{width:74%}.exRow{grid-template-columns:1fr 1.15fr 48px;font-size:12px;gap:8px;padding:6px 3px}.exSum{font-size:13px}}
+</style>
+<dialog id="finView" dir="rtl" aria-labelledby="fvHeading">
+<div class="fvWrap">
+<div class="fvHead"><div><strong id="fvHeading">التفاصيل المالية</strong><br><small>القيم بمليون ريال · اختر البند الرئيسي داخل كل رسم فرعي لعرض تفاصيله</small></div><button id="fvClose">العودة للملخص ←</button></div>
+<div class="fvFilters">
+<label>السنة<select id="fvYear"></select></label>
+<div>الفترة<div class="fvPair"><button id="fvAnnual" aria-pressed="true">سنوي</button><button id="fvQuarter" aria-pressed="false">ربعي</button><button id="fvMonthly" aria-pressed="false">شهري</button></div></div>
+<label>البلديات<select id="fvCity"></select></label>
+<label hidden id="fvMWrap">الشهر<select id="fvMonth"></select></label>
+</div>
+<div class="fvGrid" id="fvCharts"></div>
+<div class="fvBox"><div class="fvCaption"><strong>التحصيل حسب البند الرئيسي</strong><label>مصدر المستهدف<select id="fvTableSrc"><option value="mom">وزارة البلديات والإسكان</option><option value="mof">وزارة المالية</option></select></label><small id="fvBasis"></small></div><div style="overflow:auto" id="fvTable"></div></div>
+<p><small id="fvNote"></small></p>
+</div></dialog><script>
+(()=>{
+const view=$('finView'),city=$('fvCity'),year=$('fvYear');
+
+const options=arr=>arr.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+year.innerHTML=options([...YEARS].reverse().map(y=>[y,y]));
+city.innerHTML=options([['all','كل البلديات'],['both','الأمانة وكل البلديات'],...ENT.map((e,i)=>[i,e.n])]);
+const amount=n=>`<bdi dir="ltr" title="${f2(n)} ريال">${n>0&&n<5000?'&lt;0.01':f2(n/1e6)}</bdi>`;
+const rate=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+const month=$('fvMonth'),tableSrc=$('fvTableSrc');
+month.innerHTML=options(MONTHS.map((m,i)=>[i+1,m]));
+let mode=0;
+const coll=r=>r.cc+r.cd+r.ce;
+const labels=['أساس الاستحقاق','مديونيات','أوامر تنفيذ'];
+const inks=['#09695c','#4085ae','#da9639'];
+const fmt=v=>v>0&&v<5000?'&lt;0.01':f2(v/1e6);
+const legend=(ns,colors)=>ns.map((n,i)=>`<span><i style="--ink:${colors[i]}"></i>${n}</span>`).join('');
+const qNames=['الربع الأول','الربع الثاني','الربع الثالث','الربع الرابع'];
+
+const money=v=>`<bdi dir="ltr">${fmt(v)}</bdi>`;
+const periodText=()=>[year.value,mode===1?'الأرباع الأربعة':mode===2?MONTHS[month.selectedIndex]:'سنوي'].join(' · ');
+function hierarchy(rows,groups,exec,main=true){
+ const colors=exec?['#127367','#cf812e']:inks;
+ const names=exec?['فواتير السنة نفسها','فواتير أعوام سابقة']:labels;
+ const prev=!exec&&YEARS.includes(+year.value-1),quarterly=mode===1;
+ const value=r=>exec?r.ce:coll(r);
+ const parts=r=>exec?[r.now,r.old]:[r.cc,r.cd,r.ce];
+ 
+ const clean=n=>n.replace(/-\d+$/,'');
+ const key=(n,c)=>`<span class="rvKey"><i style="background:${c}"></i>${n}</span>`;
+ function graph(data,peak,isQuarter){
+  const height=main?231:120+(quarterly?0:34);
+  const h=v=>height*v/peak;
+  const points=data.map((r,i)=>[100-(i+.5)*100/data.length,height-h(r.prev)]);
+  const line=prev?`<svg class="rvCurve" viewBox="0 0 100 ${height}" preserveAspectRatio="none"><polyline fill="none" stroke="#86aa32" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${points.map(p=>p.join(',')).join(' ')}"/></svg>`:'';
+  return `<div class="rvPlot" style="--high:${height}px">${data.map((r,i)=>{
+   const vals=parts(r);
+   const bar=(v,j)=>`<i style="background:${colors[j]};height:${v?Math.max(.5,h(v)):0}px">${main&&h(v)>=24?`<span style="position:relative;z-index:3;background:${colors[j]};padding:0 1px;border-radius:3px">${money(v)}</span>`:''}</i>`;
+   const bars=exec?vals.map((v,j)=>`<div class="rvSingle"><b style="color:${j?'#975514':'#0a5b52'}">${money(v)}</b>${bar(v,j)}</div>`).join(''):`<div class="rvStack"><b style="margin-bottom:${main&&prev&&Math.abs(h(r.prev)-h(value(r)))<22?Math.max(8,h(r.prev)-h(value(r))+8):5}px">${money(value(r))}</b>${vals.map(bar).join('')}</div>`;
+   return `<div class="rvCat"><div class="rvSticks">${bars}${prev?`<em style="bottom:${h(r.prev)}px"></em>`:''}</div><strong>${isQuarter?qNames[i]:clean(r.n)}</strong>
+   ${exec||main?'':`<div class="rvValues">${vals.map((v,j)=>key(money(v),colors[j])).join('')}${prev?key(money(r.prev),'#82a62d'):''}</div>`}</div>`
+  }).join('')}${line}</div>`;
+ }
+ const index=+exec,choice=detailChoices[index],data=main?rows:groups[choice];
+ const total=data.reduce((v,r)=>v+value(r),0);
+ const title=(exec?'محصّل أوامر التنفيذ':'مصادر التحصيل')+' حسب البند '+(main?'الرئيسي':'الفرعي');
+ const filter=main?'':`<label>البند الرئيسي <select data-detail="${index}" aria-label="البند الرئيسي · ${title}">${rows.map((r,i)=>`<option value="${i}" ${i===choice?'selected':''}>${r.n}</option>`).join('')}</select></label>`;
+ function executionBars(rs){
+  return `<div class="exCompare">${rs.map(r=>{
+   const pct=r.ce?100*r.now/r.ce:0;
+   return `<div class="exRow"><strong>${r.n}</strong>
+   <div class="exSplit"><div class="exValues"><b>${money(r.now)}</b><b>${money(r.old)}</b></div>
+   <div class="exBand" aria-label="حصة فواتير السنة نفسها ${pct.toFixed(1)}%"><i style="width:${pct}%"></i><i style="width:${r.ce?100-pct:0}%"></i></div></div>
+   <b class="exSum">${money(r.ce)}</b></div>`
+  }).join('')}</div>`;
+ }
+ const series=quarterly?qNames.map((n,i)=>data.map(r=>r.parts[i])):[data];
+ const peak=Math.max(1,...series.flat().map(r=>exec?Math.max(r.now,r.old):Math.max(value(r),prev?r.prev:0)));
+ const plots=series.map((rs,i)=>`${quarterly?`<div class="r5Q">${qNames[i]} <b>${money(rs.reduce((s,r)=>s+value(r),0))}</b></div>`:''}${main?(exec?executionBars(rs):graph(rs,peak,false)):`<div class="r5Scroll"><div style="min-width:${rs.length*(rs.length>9?83:99)}px">${graph(rs,peak,false)}</div></div>`}`).join('');
+ return `<section class="fvBox rvSection ${main?'r5Main':'r5Sub'} ${data.length>9?'r5Many':''} ${quarterly?'r5Quarter':''}">
+ <div class="fvTitle">${title}${filter}</div>
+ <div class="fvKey">${legend(names,colors)}${main&&exec?'<small>الأشرطة تبيّن النسب</small>':''}${prev?legend(['إجمالي '+(+year.value-1)],['#82a62d']):''}<b>الإجمالي ${money(total)}</b></div>${plots}</section>`;
+}
+const detailChoices=[0,0];
+$('fvCharts').addEventListener('change',event=>{
+ const el=event.target;
+ if(!el.matches('select[data-detail]'))return;
+ event.stopPropagation();
+ const id=+el.dataset.detail;
+ detailChoices[id]=+el.value;
+ const top=el.getBoundingClientRect().top;
+ draw();
+ const next=view.querySelector('[data-detail="'+id+'"]');
+ next.focus({preventScroll:true});
+ view.scrollTop+=next.getBoundingClientRect().top-top;
+});
+function contribution(list,targets){
+ const colors=['#106e61','#387eac'];
+ const values=r=>[100*r.b/targets[0],100*coll(r)/targets[1]];
+ const data=list.map(r=>({n:r.n.replace(/^بلدية (محافظة )?/,''),v:values(r),q:r.parts?.map(values)})).sort((a,b)=>b.v[0]-a.v[0]);
+ const max=Math.max(.001,...data.flatMap(d=>mode===1?d.q.flat():d.v));
+ const bars=v=>v.map((n,j)=>`<div class="htMeter"><div><i style="background:${colors[j]};width:${n*100/max}%"></i></div><b dir="ltr" style="color:${colors[j]}">${n.toFixed(2)}%</b></div>`).join('');
+ const city=(d,i)=>`<div class="htCity"><strong><em>${i+1}</em>${d.n}</strong>${mode===1?d.q.map(v=>`<div>${bars(v)}</div>`).join(''):`<div>${bars(d.v)}</div>`}</div>`;
+ const split=Math.ceil(data.length/2);
+ return `<section class="fvBox htCities"><div class="fvTitle">مساهمة البلديات في تحقيق المستهدف<span>${data.length} بلدية · ${periodText()}</span></div>
+ <div class="fvKey">${legend(['البلديات والإسكان · المفوتر','المالية · المحصّل'],colors)}<small>النسبة من إجمالي مستهدف البلديات لكل وزارة · الترتيب حسب مساهمة المفوتر</small></div>
+ ${mode===1?`<div class="htCityScroll"><div class="htCityQuarter"><div class="htCity htCityHead"><strong>البلدية</strong>${qNames.map(n=>`<b>${n}</b>`).join('')}</div>${data.map(city).join('')}</div></div>`:`<div class="htCityPair"><div>${data.slice(0,split).map(city).join('')}</div><div>${data.slice(split).map((d,i)=>city(d,i+split)).join('')}</div></div>`}
+ </section>`;
+}
+function draw(){
+ const y=+year.value,q=mode===1,m=mode===2?+month.value:0,municipal=tableSrc.value==='mom';
+ const selected=i=>city.value==='both'||(city.value==='all'?!ENT[i].am:i===+city.value);
+ const factor=ENT.reduce((v,e,i)=>v+(selected(i)?e.w:0),0)/WSUM*TF[y]/(q?4:m?12:1);
+ const blank=n=>({n,b:0,cc:0,cd:0,ce:0,now:0,old:0,t:0,prev:0});
+ const municipalFactor=ENT.reduce((v,e)=>v+(e.am?0:e.w),0)/WSUM*TF[y]/(q?4:m?12:1);const targets=[true,false].map(mom=>ITEMS.reduce((s,it)=>s+it.tg*(mom?it.tm:1)*municipalFactor,0));
+ const rows=ITEMS.map(it=>({...blank(it.n),t:it.tg*(municipal?it.tm:1)*factor}));
+ const groups=ITEMS.map(it=>it.subs.map(([n])=>blank(n)));
+ const entities=ENT.map(e=>blank(e.n));
+ if(q)for(const r of [...rows,...groups.flat(),...entities])r.parts=qNames.map(()=>({...blank(r.n),t:r.t})); const inPeriod=v=>!m||m===v;
+ for(const r of ROWS){
+
+  const py=Math.floor(r.pk/100),pm=r.pk%100;
+  const issued=r.y===y&&inPeriod(r.m),paid=py===y&&inPeriod(pm),past=py===y-1&&inPeriod(pm);
+  if(!issued&&!paid&&!past)continue;
+  const add=a=>{   if(q){
+    if(issued)a.parts[Math.floor((r.m-1)/3)].b+=r.b;
+    const slice=a.parts[Math.floor((pm-1)/3)];
+    if(past)slice.prev+=coll(r);
+    if(paid){slice.cc+=r.cc;slice.cd+=r.cd;slice.ce+=r.ce;slice[r.y===y?'now':'old']+=r.ce}
+   }
+   if(issued)a.b+=r.b;
+   if(past)a.prev+=coll(r);
+   if(paid){a.cc+=r.cc;a.cd+=r.cd;a.ce+=r.ce;a[r.y===y?'now':'old']+=r.ce}
+  };
+  add(entities[r.e]);if(!selected(r.e))continue;add(rows[r.i]);add(groups[r.i][r.s]);
+ }
+ const list=entities.filter((r,i)=>!ENT[i].am).sort((a,b)=>coll(b)-coll(a));
+ $('fvCharts').innerHTML=hierarchy(rows,groups,false)+hierarchy(rows,groups,true)+hierarchy(rows,groups,false,false)+hierarchy(rows,groups,true,false)+contribution(list,targets);
+ const basis=municipal?'المفوتر':'المحصّل';const renderSlice=(rows,periodName)=>{const total=blank('الإجمالي');
+ for(const r of rows)for(const k of ['b','cc','cd','ce','t'])total[k]+=r[k];
+ const tr=r=>{
+  const coll=r.cc+r.cd+r.ce,actual=municipal?r.b:coll;
+  return `<tr><th scope="row">${r.n}</th><td>${amount(r.t)}</td><td>${amount(r.b)}</td><td>${amount(coll)}</td><td>${amount(Math.max(0,r.b-coll))}</td><td class="fvRate">${rate(coll,r.b)}</td><td class="fvRate">${rate(actual,r.t)}</td><td>${amount(Math.max(0,r.t-actual))}</td></tr>`;
+ };
+ $('fvBasis').textContent='نسبة التحقيق = '+basis+' ÷ مستهدف '+tableSrc.selectedOptions[0].textContent+' × 100';
+ return `<table><thead><tr><th rowspan="2">البند الرئيسي</th><th colspan="7">بيانات ${y} · ${periodName} · ${city.selectedOptions[0].textContent}</th></tr><tr>${['المستهدف','المفوتر','المحصّل','غير المحصّل','نسبة التحصيل','نسبة التحقيق','المتبقي'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(tr).join('')}</tbody><tfoot>${tr(total)}</tfoot></table>`;
+ };$('fvTable').innerHTML=q?qNames.map((n,j)=>renderSlice(rows.map(r=>r.parts[j]),n)).join(''):renderSlice(rows,m?MONTHS[m-1]:'سنوي'); $('fvNote').textContent='المفوتر حسب تاريخ إصدار الفاتورة، والمحصّل حسب تاريخ السداد. يُصنّف محصّل التنفيذ حسب سنة الفاتورة مقارنة بسنة السداد. غير المحصّل هو الفرق الموجب بين المفوتر والمحصّل، والمتبقي هو الفرق الموجب بين المستهدف و'+basis+'.'+(y===YEARS[0]?' لا تتوفر فواتير قبل '+y+'.':'');
+}
+['fvAnnual','fvQuarter','fvMonthly'].forEach((id,i,ids)=>$(id).onclick=()=>{
+ mode=i;$('fvMWrap').hidden=i!==2;
+ ids.forEach((k,j)=>$(k).setAttribute('aria-pressed',String(i===j)));draw();
+});
+let resizeTimer;window.addEventListener("resize",()=>{if(view.open){clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,160)}});view.addEventListener('change',draw);window.openFinancialDetails=am=>{
+ city.value=am?String(ENT.findIndex(e=>e.am)):'all';
+ view.showModal();draw();view.scrollTop=0;
+ history.pushState({financialDetails:true},'','#financial-details');
+};
+view.addEventListener('close',()=>{if(history.state?.financialDetails)history.back()});
+$('fvClose').onclick=()=>view.close();
+window.addEventListener('popstate',()=>{if(view.open&&!history.state?.financialDetails)view.close();else if(!view.open&&history.state?.financialDetails)view.showModal()});
+})();
+</script></body>
 </html>
 
 
